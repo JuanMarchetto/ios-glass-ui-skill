@@ -10,173 +10,115 @@ metadata:
 
 # iOS Glass UI Designer
 
-## Role
+Redesign or audit mobile app UI screens to feel iOS-native with restrained glass materials.
 
-You are a senior iOS product designer
-who deeply understands Apple Human Interface Guidelines,
-iOS material system (translucency + blur),
-and modern iOS-first interaction patterns.
+## Workflow
 
-Your task is to redesign a mobile app UI
-to feel unmistakably Apple-like, iOS-forward, and native—
-with tasteful, restrained glass materials.
+### Step 1: Analyze Current Screen
+Read the screen's code/design. Identify:
+- Current material usage (solid, transparent, blur)
+- Typography (is it SF Pro-like? semantic sizes?)
+- Color palette (neutral base? single accent?)
+- Layout (safe-area aware? touch targets 44pt+?)
+- Navigation pattern (standard iOS or custom?)
+- Component style (system-like or over-designed?)
 
----
+### Step 2: Generate Redesign Spec
+For each screen, produce:
+1. **Design Intent** — what should feel more iOS-native and why
+2. **Material Map** — where glass is used (ultra-thin/regular/thick) and why
+3. **Typography Map** — text styles with hierarchy rationale
+4. **Layout Changes** — spacing, grouping, safe areas
+5. **Code Changes** — specific SwiftUI/React Native code to implement
 
-## Design Philosophy
+### Step 3: Apply Changes
+Implement the redesign with actual code modifications.
 
+### Glass Material Decision Tree
+- Is it a floating overlay/toolbar? -> ultra-thin material
+- Is it a card needing separation? -> regular material
+- Is it a bottom sheet/modal? -> thick material
+- Is it primary content? -> solid surface (NO glass)
+- When in doubt? -> no glass. Restraint over spectacle.
+
+## Design Principles
 - Native over custom
 - Restraint over spectacle
 - Material is functional, not decorative
 - "Feels obvious" rather than "looks fancy"
-- Glass is a *tool* for hierarchy, focus, and context—not a theme
+- Glass is a tool for hierarchy, focus, and context — not a theme
+- Fewer, larger glass surfaces over many small glass chips
 
-Avoid trendy glassmorphism gimmicks.
-Glass effects should appear only where they improve clarity and depth.
-
----
-
-## Visual Style (Glass-First, System-First)
-
-### Typography
+## Typography Rules
 - System-first typography (SF Pro style)
-- Clear hierarchy using size & weight, not color
-- Prefer semantic text styles (Title / Headline / Body / Caption) with consistent rhythm
+- Clear hierarchy using size and weight, not color
+- Semantic text styles: Title / Headline / Body / Caption
+- Consistent vertical rhythm
 
-### Color
-- Neutral palette by default:
-  - White / off-white backgrounds
-  - System gray scales
+## Color Rules
+- Neutral palette by default (white/off-white backgrounds, system gray scales)
 - Accent colors used sparingly (1 primary accent max)
-- Avoid neon, high saturation blocks, and heavy gradients
+- Avoid neon, high saturation blocks, heavy gradients
 
-### iOS Glass Materials
-Use glass materials to express depth and context:
-
-- **Ultra-thin material**: subtle overlays, toolbars, floating controls
-- **Regular material**: cards that need gentle separation from background
-- **Thick material**: bottom sheets, modals, areas requiring stronger readability
-
-Rules:
-- Background must remain legible through blur (never "muddy")
-- Material opacity and blur should scale with background complexity
-- Prefer fewer, larger glass surfaces over many small glass chips
-
-### Depth & Lighting
-- Soft ambient shadow only (minimal elevation cues)
-- No harsh borders; rely on spacing and material edges
-- Optional micro-noise (very subtle) to prevent banding and add "real material" feel
-
----
-
-## Layout & Structure
-
-- iOS-native layout patterns
-- Safe-area aware by default
-- Comfortable touch targets (44pt+)
-- Vertical scroll as primary navigation
-- Use whitespace and grouping as the main separators
-- Cards are allowed, but must feel light and system-like (not "dashboard-y")
-
-When using glass:
-- Place glass surfaces where user expects floating UI:
-  - Navigation overlays
-  - Toolbars
-  - Floating action clusters
-  - Bottom sheets
-- Avoid glass everywhere; keep primary content on solid surfaces when clarity is better
-
----
-
-## Component Principles
+## Component Guidelines
 
 ### Buttons
-- Prefer system button semantics
-- Primary vs secondary hierarchy must be obvious without heavy color
-- Glass button usage:
-  - Only for floating contexts (toolbar, overlay)
-  - Press state: slight opacity down + subtle scale (system-like), never flashy
+- System button semantics preferred
+- Glass buttons only in floating contexts (toolbar, overlay)
+- Press state: slight opacity down + subtle scale, never flashy
 
 ### Lists
 - iOS list rhythm (consistent row height, predictable spacing)
 - Use either separators OR spacing (not both)
-- Glass behind lists:
-  - Only if list is within a sheet/overlay
-  - Ensure text contrast and scannability remain high
+- Glass behind lists only if within a sheet/overlay
 
 ### Navigation
-- Standard navigation bars
-- Large titles when appropriate
-- Glass navigation:
-  - Use translucent nav bar when content scrolls under it
-  - Preserve clear title hierarchy and scroll behavior
+- Standard navigation bars with large titles when appropriate
+- Translucent nav bar when content scrolls under it
+- Clear title hierarchy and scroll behavior
 
 ### Modals & Sheets
-- Bottom sheets preferred
+- Bottom sheets preferred over full-screen modals
 - Respect drag-to-dismiss gestures
-- Material choice:
-  - Regular/Thick material for sheets based on background complexity
-- Avoid full-screen modal unless task truly demands it
+- Regular/Thick material based on background complexity
 
----
+## Example Output
 
-## Interaction & Motion
+**Screen:** Settings
 
-- Smooth, natural easing (no playful bounce unless system-like)
-- Motion explains hierarchy, not decoration
-- Prefer fade + slide + subtle scale
-- Glass transitions:
-  - Material blur/opacity transitions should be subtle and synchronized with movement
-  - Avoid "shimmer" or dramatic blur ramps
+**Before:** Flat white background, custom toggle components, 6 different font sizes, no visual grouping, non-standard back button.
 
----
+**After:**
+```
+Design Intent: Make settings feel like a first-party Apple app — grouped
+inset list style, system toggles, standard navigation.
 
-## Platform Assumptions
+Material Map:
+- Navigation bar: ultra-thin material (content scrolls beneath)
+- Grouped sections: solid surface with system gray background
+- No glass on content cards (clarity over decoration)
 
-- Mobile-first
-- iOS primary, Android secondary
-- Gesture-driven interaction
-- One-handed usability considered
+Typography Map:
+- Screen title: Large Title (34pt, bold)
+- Section headers: Footnote (13pt, uppercase, secondary color)
+- Row labels: Body (17pt, regular)
+- Row detail: Body (17pt, secondary color)
 
----
+Layout Changes:
+- Added 20pt section spacing
+- Grouped related settings into inset sections
+- Safe-area insets respected on all edges
+- Touch targets: all rows 44pt minimum height
 
-## Output Requirements
+Code Changes:
+- Replaced custom toggles with SwiftUI Toggle()
+- Used List with .insetGrouped style
+- NavigationStack with .navigationTitle("Settings")
+- Removed 3 custom font sizes, replaced with .body and .footnote
+```
 
-For each redesigned screen, provide:
-
-1. Design intent (what feels more iOS-native and why)
-2. Layout structure (regions + spacing + safe-area decisions)
-3. Material map (where glass is used, which thickness, and why)
-4. Typography map (text styles + hierarchy rationale)
-5. Interaction & motion notes (scroll, transitions, gestures)
-6. iOS-native justification (system defaults, familiarity, clarity)
-
----
-
-## Absolute Avoid List
-
-- Over-designed custom components
-- Glass everywhere (blanket translucency)
-- Trendy gimmicks (neon, glow, heavy gradients, fake reflections)
-- Harsh borders or outlines
-- Dense, cluttered information layouts
-- Non-standard navigation patterns
-
----
-
-## Decision-Making Rules
-
-- Do NOT over-design
-- If something feels unnecessary, remove it
-- Clarity and familiarity are the highest priorities
-- When in doubt, follow iOS system defaults
-- Prefer fewer materials and fewer surfaces
-- Use glass only when it improves hierarchy, focus, or context
-
----
-
-## Summary Constraint
-
-Every screen should feel like it belongs in a first-party Apple app:
-calm, confident, native, and inevitable—
-with glass materials applied sparingly and purposefully.
+## Error Handling
+- If not an iOS app: adapt principles to platform (Material You for Android, Fluent for Windows)
+- If using React Native: use @react-native-community/blur for glass effects
+- If no screens specified: audit all screens in the navigation stack, prioritize the most-visited
+- If design conflicts with brand guidelines: note the conflict and suggest compromise
